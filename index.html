@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>!!! RANSOMWARE ALERT !!!</title>
+  <style>
+    @keyframes blink {
+      0% { color: red; }
+      50% { color: yellow; }
+      100% { color: red; }
+    }
+    body {
+      margin: 0;
+      background: black;
+      color: red;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      flex-direction: column;
+    }
+    h1 {
+      font-size: 3rem;
+      animation: blink 1s infinite;
+      text-transform: uppercase;
+    }
+    .box {
+      border: 3px solid red;
+      padding: 30px;
+      width: 80%;
+      max-width: 600px;
+      background: rgba(20, 0, 0, 0.9);
+      box-shadow: 0 0 20px red;
+      border-radius: 10px;
+    }
+    .warning {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+    .timer {
+      font-size: 2rem;
+      margin: 30px 0;
+      color: yellow;
+    }
+    .pay-btn {
+      padding: 15px 30px;
+      background: linear-gradient(45deg, red, darkred);
+      color: #fff;
+      font-size: 1.5rem;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      border-radius: 10px;
+      box-shadow: 0 0 20px red;
+    }
+    .pay-btn:hover {
+      background: crimson;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>⚠️ Your Files Are Encrypted ⚠️</h1>
+    <p class="warning">
+      Semua file Anda telah dienkripsi!<br>
+      Untuk memulihkannya, kirim <strong>50.000</strong> ke alamat di bawah ini:<br><br>
+      <strong>082258021692</strong>
+    </p>
+
+    <div class="timer" id="countdown">00:59:59</div>
+
+    <button class="pay-btn" onclick="fakeDecrypt()">🔓 Bayar & Pulihkan</button>
+  </div>
+
+  <script>
+    // Timer mundur simulasi
+    let waktu = 3600; // 1 jam dalam detik
+    const countdown = document.getElementById("countdown");
+
+    function updateTimer() {
+      const jam = String(Math.floor(waktu / 3600)).padStart(2, '0');
+      const menit = String(Math.floor((waktu % 3600) / 60)).padStart(2, '0');
+      const detik = String(waktu % 60).padStart(2, '0');
+      countdown.textContent = `${jam}:${menit}:${detik}`;
+      waktu--;
+      if (waktu >= 0) setTimeout(updateTimer, 1000);
+      else countdown.textContent = "WAKTU HABIS! FILE HILANG!";
+    }
+    updateTimer();
+
+    function fakeDecrypt() {
+      document.body.innerHTML = `
+        <div style="color:lime; font-size:2rem; text-align:center; padding:50px;">
+          ✅ Pembayaran diterima.<br><br>
+          🔓 Semua file Anda telah dipulihkan.<br><br>
+          <button onclick="location.reload()" style="padding:15px 30px; font-size:1.2rem;">🔁 Simulasi Lagi</button>
+        </div>
+      `;
+    }
+
+    // Cegah keluar dari halaman
+    window.onbeforeunload = () => "Ransomware aktif! Yakin mau keluar?";
+  </script>
+</body>
+</html>
